@@ -45,63 +45,45 @@ We therefore begin with a verifiable and achievable baseline: a yellow duck robo
 
 ```mermaid
 flowchart LR
-  PWR[Battery / power board] --> HAT[HAT / servo controller]
-  CAM[IMX219 camera] -->|MIPI CSI-2| RADXA[Radxa module\nimage processing + target localization]
-  RADXA -->|UART: LEFT / CENTER / RIGHT| MCU[ATmega328PB\nbare-metal C gait + steering + safety logic]
-  MCU -->|PWM or servo bus| HAT
-  HAT --> S1[10 leg servos\n5 per leg]
-  TOF[VL53L5CX ToF sensor] -->|Ranging data via host interface TBD| MCU
-  IMU[BNO085 IMU] -->|SPI preferred / I2C| MCU
+    HOST["Linux Host<br/>AI Motion Policy<br/>Joint Target Generation"]
+
+    MCU["AVR ATmega328 Series<br/>Bare-metal C<br/>Sensor Acquisition<br/>Motion Control and Safety"]
+
+    IMU["LSM6DSV IMU"]
+    LIGHT["BH1750<br/>Digital Light Sensor"]
+    IR["Sharp GP2Y0A21YK0F<br/>Analog Distance Sensor"]
+
+    HAT["HAT / Servo Interface"]
+    SERVO["10 Leg Servos<br/>5 per Leg"]
+    LED["LED Status Indicator<br/>2-second Illumination"]
+    POWER["Battery / Power Board"]
+
+    HOST <-->|SPI| MCU
+    IMU -->|I2C| MCU
+    LIGHT -->|I2C| MCU
+    IR -->|Analog Voltage / ADC| MCU
+
+    MCU <-->|USART / Half-duplex| HAT
+    HAT <--> SERVO
+    MCU -->|Control Signal| LED
+
+    POWER -.-> HAT
+    POWER -.->|Regulated Power| MCU
+    POWER -.->|Regulated Power| HOST
+    POWER -.->|5 V Regulated Supply| IR
 ```
 
-<div align="center">
-<table style="display: inline-table; width: auto; max-width: 100%; text-align: left;">
-  <thead>
-    <tr>
-      <th>Component</th>
-      <th>Function</th>
-      <th>Interface</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>ATmega328PB</td>
-      <td>Runs bare-metal C for the state machine, gait scheduling, and servo steering toward the target based on the left/center/right result; also handles obstacle-stop decisions, attitude safety, sitting and standing transitions, and faults</td>
-      <td>GPIO, timers, SPI/I2C, UART, servo interface</td>
-    </tr>
-    <tr>
-      <td>Radxa module</td>
-      <td>Processes camera frames, detects a red target or another specified target, and outputs its left, center, or right position</td>
-      <td>MIPI CSI-2 camera input; UART to ATmega328PB</td>
-    </tr>
-    <tr>
-      <td>IMX219 camera</td>
-      <td>Captures forward-facing images for red-target or specified-target detection</td>
-      <td>MIPI CSI-2 to Radxa module</td>
-    </tr>
-    <tr>
-      <td>Ten leg servos, five per leg</td>
-      <td>Hip, knee, and ankle motion for weight transfer, swing, clearance, and foot leveling</td>
-      <td>PWM or servo bus</td>
-    </tr>
-    <tr>
-      <td>BNO085 IMU</td>
-      <td>Roll, pitch, rotation vector, and motion status</td>
-      <td>SPI preferred; I2C acceptable</td>
-    </tr>
-    <tr>
-      <td>VL53L5CX ToF sensor</td>
-      <td>Measures obstacle distance for safe stopping below 0.3 m</td>
-      <td>Host interface and wiring to be confirmed</td>
-    </tr>
-    <tr>
-      <td>HAT / servo controller</td>
-      <td>Power distribution, interface expansion, level shifting, and low-level servo transport</td>
-      <td>Hardware dependent</td>
-    </tr>
-  </tbody>
-</table>
-</div>
+| Component | Function | Interface |
+|---|---|---|
+| AVR ATmega328 Series MCU | Runs bare-metal register-level C for sensor acquisition, low-level servo control, communication, feedback, and safety monitoring. | SPI, I2C, ADC, USART, LED control signal |
+| Linux Host | Runs the AI motion policy, processes robot feedback, and generates joint position targets. | SPI to AVR MCU |
+| Ten leg servos, five per leg | Provide coordinated hip, knee, and ankle movements for standing, walking, sitting, and returning to the standing position. | USART-based half-duplex serial bus |
+| LSM6DSV IMU | Measures acceleration and angular velocity for attitude estimation and inclination safety monitoring. | I2C |
+| BH1750 Digital Light Sensor | Measures ambient light intensity and provides digital light intensity readings. | I2C |
+| Sharp GP2Y0A21YK0F Infrared Distance Sensor | Provides analog voltage readings for obstacle distance estimation and safe stopping when a valid estimated distance is below 0.30 m. | Analog voltage output to MCU ADC |
+| LED Status Indicator | Provides visual status indication by illuminating for 2 seconds each time the robot returns to its initial state, then automatically turning off. | MCU control signal |
+| HAT / Servo Interface | Provides the hardware interface between the AVR microcontroller and the serial bus servos. | Half-duplex serial communication |
+| Battery / Power Board | Supplies electrical power to the control system, sensors, and servo system. | Power distribution and voltage regulation |
 
 ### 4. Design Sketches
 
