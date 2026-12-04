@@ -425,14 +425,10 @@ The revised software requirements are numbered consecutively. Earlier sprint ver
     </tr>
     <tr>
       <td>SRS-05</td>
-      <td>The system shall acquire analog voltage readings from the Sharp GP2Y0A21YK0F infrared distance sensor through the MCU's ADC, estimate the obstacle distance, and initiate a safe stop when a valid estimated distance is below 0.30 m.</td>
-    </tr>
-    <tr>
-      <td>SRS-06</td>
       <td>The system shall acquire ambient light intensity readings from the BH1750 sensor through I2C.</td>
     </tr>
     <tr>
-      <td>SRS-07</td>
+      <td>SRS-06</td>
       <td>Each time the robot returns to its initial state, the system shall turn on the LED for 2 seconds and then automatically turn it off.</td>
     </tr>
   </tbody>
