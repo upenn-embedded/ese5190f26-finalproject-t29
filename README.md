@@ -431,11 +431,11 @@ The revised software requirements are numbered consecutively. Earlier sprint ver
     </tr>
     <tr>
       <td>SRS-02</td>
-      <td>The system shall acquire BNO085 attitude data at no less than 25 Hz.</td>
+      <td>The system shall acquire acceleration and angular velocity data from the LSM6DSV IMU and update the robot's attitude estimation at a rate of no less than 25 Hz.</td>
     </tr>
     <tr>
       <td>SRS-03</td>
-      <td>If roll or pitch exceeds the fall threshold, the robot shall stop gait generation within 200 ms.</td>
+      <td>If the robot's estimated inclination relative to the upright orientation exceeds 20 degrees, the system shall stop gait generation within 200 ms.</td>
     </tr>
     <tr>
       <td>SRS-04</td>
@@ -443,7 +443,15 @@ The revised software requirements are numbered consecutively. Earlier sprint ver
     </tr>
     <tr>
       <td>SRS-05</td>
-      <td>The system shall process valid VL53L5CX ToF distance readings and initiate a safe stop when an obstacle is detected at a distance below 0.3 m.</td>
+      <td>The system shall acquire analog voltage readings from the Sharp GP2Y0A21YK0F infrared distance sensor through the MCU's ADC, estimate the obstacle distance, and initiate a safe stop when a valid estimated distance is below 0.30 m.</td>
+    </tr>
+    <tr>
+      <td>SRS-06</td>
+      <td>The system shall acquire ambient light intensity readings from the BH1750 sensor through I2C.</td>
+    </tr>
+    <tr>
+      <td>SRS-07</td>
+      <td>Each time the robot returns to its initial state, the system shall turn on the LED for 2 seconds and then automatically turn it off.</td>
     </tr>
   </tbody>
 </table>
@@ -480,7 +488,15 @@ The revised hardware requirements are numbered consecutively. The course-level a
     </tr>
     <tr>
       <td>HRS-05</td>
-      <td>The VL53L5CX ToF module shall report valid obstacle distances at reference distances of 0.20 m, 0.40 m, and 0.60 m, with an absolute measurement error no greater than 0.05 m at each distance (proposed validation target).</td>
+      <td>The Sharp GP2Y0A21YK0F infrared distance sensor shall operate from a regulated 5 V supply and provide an analog voltage output to the MCU's ADC. After calibration, the estimated obstacle distances at reference distances of 0.20 m, 0.40 m, and 0.60 m shall have an absolute measurement error no greater than 0.05 m at each distance.</td>
+    </tr>
+    <tr>
+      <td>HRS-06</td>
+      <td>The BH1750 ambient light sensor shall communicate with the control system through I2C and produce a lower measured light intensity under a covered condition than under an uncovered condition.</td>
+    </tr>
+    <tr>
+      <td>HRS-07</td>
+      <td>The LED shall be electrically connected to the control system and provide a visible indication when the robot returns to its initial state.</td>
     </tr>
   </tbody>
 </table>
