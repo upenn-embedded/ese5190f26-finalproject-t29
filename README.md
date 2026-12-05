@@ -14,9 +14,11 @@
 
 **GitHub Pages Website URL:** To be published for the final submission.
 
+> **Final design update:** The final prototype uses a Radxa 3E for AI model inference and an ATmega328-series AVR for low-level control. The selected inputs are the LSM6DSV IMU, BH1750 digital light sensor, and Sharp GP2Y0A21YK0F analog distance sensor; the outputs include serial bus servos and an application-controlled LED. The Sharp sensor passed team testing. The final robot supports standing, walking, sitting, standing up, and object pickup, with a browser-based control and monitoring dashboard. The final technical topics are noise filtering and signal conditioning, interrupts, and AI model deployment. See the Final Report for the latest results and evidence limitations. Earlier design plans and MVP results are retained as historical records, not statements of the final configuration.
+
 ## Final Project Proposal
 
-> **Design update for MVP:** The original light-based stop/resume and status-indicator functions have been replaced by VL53L5CX time-of-flight (ToF) obstacle detection and a sit-to-stand motion goal. The requirements and demo plan below reflect the revised design. Earlier sprint records are retained as historical evidence. New requirements are targets, not verified results.
+> **Historical design note:** At the proposal/MVP planning stage, the original light-based stop/resume and status-indicator functions were replaced in the plan by VL53L5CX ToF obstacle detection and a sit-to-stand motion goal. This plan was subsequently revised. Sections 3, 5, and 6 below describe the updated architecture and requirements; the other proposal subsections retain the earlier design targets. See the Final Report for the latest implementation and validation status.
 
 ### 1. Abstract
 
@@ -45,7 +47,7 @@ We therefore begin with a verifiable and achievable baseline: a yellow duck robo
 
 ```mermaid
 flowchart LR
-    HOST["Linux Host<br/>AI Motion Policy<br/>Joint Target Generation"]
+    HOST["Radxa 3E (Linux Host)<br/>AI Model Inference<br/>Joint Target Generation"]
 
     MCU["AVR ATmega328 Series<br/>Bare-metal C<br/>Sensor Acquisition<br/>Motion Control and Safety"]
 
@@ -76,7 +78,7 @@ flowchart LR
 | Component | Function | Interface |
 |---|---|---|
 | AVR ATmega328 Series MCU | Runs bare-metal register-level C for sensor acquisition, low-level servo control, communication, feedback, and safety monitoring. | SPI, I2C, ADC, USART, LED control signal |
-| Linux Host | Runs the AI motion policy, processes robot feedback, and generates joint position targets. | SPI to AVR MCU |
+| Radxa 3E (Linux Host) | Runs the AI motion policy, processes robot feedback, and generates joint position targets because the ATmega328 cannot run the model at the required speed. | SPI to AVR MCU |
 | Ten leg servos, five per leg | Provide coordinated hip, knee, and ankle movements for standing, walking, sitting, and returning to the standing position. | USART-based half-duplex serial bus |
 | LSM6DSV IMU | Measures acceleration and angular velocity for attitude estimation and inclination safety monitoring. | I2C |
 | BH1750 Digital Light Sensor | Measures ambient light intensity and provides digital light intensity readings. | I2C |
@@ -396,7 +398,7 @@ Timer frequencies and interrupt response should be verified with a logic analyze
 
 ### 5. SRS — Software Requirements Specification
 
-The revised software requirements are numbered consecutively. Earlier sprint verification references have been updated to match the revised IDs.
+The current software requirements are numbered consecutively. SRS-05 now specifies BH1750 acquisition and SRS-06 specifies LED timing. The historical MVP SRS-05 referred to ToF obstacle stopping and is retained in the MVP review only.
 
 <div align="center">
 <table style="display: inline-table; width: auto; max-width: 100%; text-align: left;">
@@ -437,7 +439,7 @@ The revised software requirements are numbered consecutively. Earlier sprint ver
 
 ### 6. HRS — Hardware Requirements Specification
 
-The revised hardware requirements are numbered consecutively. The course-level analog-input and second-output requirements remain open until replacement devices are selected.
+The current hardware requirements are numbered consecutively. The selected devices for the analog-input and second-output requirements are the Sharp GP2Y0A21YK0F sensor and the LED, respectively. Their validation status is documented in the Final Report.
 
 <div align="center">
 <table style="display: inline-table; width: auto; max-width: 100%; text-align: left;">
@@ -796,6 +798,8 @@ For Sprint 3, the proposed focus is to transition from completed mechanical asse
 
 ## MVP Demo
 
+> **Historical MVP review:** The following results and remaining tasks reflect the MVP-stage evidence, not the final prototype. Device selections, host identity, and validation status were subsequently updated as described in the Final Report.
+
 At the MVP stage, the assembled YELLOW DUCK prototype demonstrates physical walking, standing, and one sitting-and-standing cycle. The current implementation differs from the original proposal: the available source uses a Linux-based host for motion-policy inference and an AVR microcontroller for low-level control and safety monitoring. The ToF obstacle-stop feature is still pending validation.
 
 ### 1. System Block Diagram and Hardware Implementation
@@ -874,7 +878,7 @@ A representative completed walking trial, `walk-flat-lean4-s09-v015-10s-17865823
 
 ### 4. SRS Validation
 
-The requirement IDs below match the revised SRS. The IMU identified in the available source is LSM6DSV rather than the proposed BNO085, so the sensor-model-specific SRS-02 remains only partially verified. The following outcomes reflect the evidence available for the MVP review, not final acceptance of the complete system.
+The requirement descriptions and IDs below are retained from the MVP review. At that stage, SRS-02 specified BNO085 and SRS-05 specified ToF obstacle stopping; the current SRS instead specifies LSM6DSV in SRS-02, BH1750 in SRS-05, and LED timing in SRS-06. The following historical outcomes are not final acceptance results.
 
 | ID | Requirement | Verification Method / Result | Status |
 |---|---|---|---|
@@ -912,6 +916,8 @@ All three records include the reason `Walking tilt protection triggered`. The in
 The underlying telemetry values and file names are taken from the team's source/log review. The raw JSON/CSV files are not bundled with these README assets; they should be retained in the project repository for reproducible verification.
 
 ### 5. HRS Validation
+
+The historical MVP HRS-05 evaluated the planned VL53L5CX ToF sensor. The current HRS-05 evaluates the Sharp analog distance sensor; HRS-06 and HRS-07 were added later. The table below retains the original MVP outcomes.
 
 | ID | Requirement | Verification Method / Result | Status |
 |---|---|---|---|
@@ -955,27 +961,72 @@ The highest remaining integration risk is achieving repeatable, stable physical 
 
 ## Final Report
 
-Don't forget to make the GitHub Pages public website!
-If you've never made a GitHub Pages website before, follow this guide and substitute your final project repository for the GitHub username repository in the example: [GitHub Pages quickstart](https://docs.github.com/en/pages/quickstart).
+The final Yellow Duck Robot can stand, walk, sit down, stand up again, and pick up objects. We also developed MicroDuck Control, a browser-based interface for motion control, real-time 3D pose synchronization, and sensor data visualization. The following sections follow the final project grading rubric.
 
-### 1. Video
+### 1. Topics 
 
-### 2. Images
+- **Interrupts:** Interrupt-driven firmware is part of the low-level control design for time-sensitive tasks on the ATmega328. The final interrupt configuration and response timing have not been separately documented.
+- **Noise Filtering and Signal Conditioning:** Sensor processing supports attitude estimation and reliable distance measurements. The specific final filtering implementation and its quantitative performance have not been separately documented.
+- AI Model Deployment:** The Radxa 3E runs the AI motion policy and generates joint position targets because the ATmega328 cannot execute the model at the required speed.
 
-### 3. Results
+### 2. Output Device 
 
-#### 3.1 Software Requirements Specification (SRS) Results
+The robot uses two output-device classes: serial bus servos and an LED. Ten leg servos (five per leg) provide coordinated standing, walking, sitting, and standing-up movements. The robot also performs object pickup. The LED is designed to illuminate for two seconds each time the robot returns to its initial state and then turn off automatically.
 
-| ID | Description | Validation Outcome |
-| -- | ----------- | ------------------ |
-|    |             |                    |
+### 3. Input Device
 
-#### 3.2 Hardware Requirements Specification (HRS) Results
+The LSM6DSV IMU measures acceleration and angular velocity for attitude estimation and balance monitoring. The BH1750 measures ambient light intensity and detects covering of the sensor. The Sharp infrared distance sensor provides obstacle-distance information. The website visualizes IMU, light, and ToF data in dedicated panels.
 
-| ID | Description | Validation Outcome |
-| -- | ----------- | ------------------ |
-|    |             |                    |
+### 4. Analog Sensing
 
-### 4. Conclusion
+The Sharp GP2Y0A21YK0F infrared distance sensor operates from a regulated 5 V supply and provides an analog voltage to the ATmega328 ADC. The system uses this signal to estimate obstacle distance. The sensor passed team testing (HRS-05); individual reference-distance measurements and errors were not recorded in this report. This analog input is separate from the digital ToF visualization panel on the website.
+
+### 5. Serial Communication
+
+The system uses three serial communication interfaces:
+
+- **I2C:** Communication with the LSM6DSV IMU and BH1750 light sensor.
+- **SPI:** Bidirectional exchange of joint targets and robot feedback between the Radxa 3E and ATmega328.
+- **USART:** Half-duplex serial communication with the servos through the HAT / servo interface.
+
+### 6. Complexity
+
+The project extends beyond the Lab 3 Theremin by coordinating ten leg joints for bipedal movement, deploying an AI motion model on a separate Linux host, integrating multiple sensors and communication interfaces, and supporting object pickup. It also includes MuJoCo simulation and a browser-based digital twin for robot control and monitoring. Achieving stable physical motion requires coordination between the mechanical structure, power system, embedded firmware, and AI motion policy.
+
+### 7. Integration 
+
+The Radxa 3E performs AI model inference and generates joint targets, while the ATmega328 handles sensor acquisition, low-level servo communication, and safety monitoring. Robot feedback is exchanged through SPI. MicroDuck Control provides a unified interface for commanding the robot and monitoring its state.
+
+#### MicroDuck Control Website
+
+**Local dashboard:** [http://127.0.0.1:8080/](http://127.0.0.1:8080/)
+
+The website combines robot control, real-time 3D pose visualization, sensor data visualization, and system diagnostics in one interface.
+
+| Module | Function |
+|---|---|
+| Digital Twin | Displays the robot's 3D pose using joint feedback and IMU orientation in Live mode. When the physical robot's head is manually raised, the virtual robot reflects the movement in real time. Users can rotate the view or select front and side views. |
+| Motion Control | Provides controls for forward and backward walking, turning, stopping, returning home, sitting, standing up, object pickup, and emergency stop. It also supports keyboard shortcuts and motion settings. Backward walking and turning have not yet been verified on the physical robot. |
+| ToF Data Visualization | Displays obstacle distance, obstacle zones, update rate, and a color-coded 8 × 8 distance heatmap. The VL53L5CX panel is shown in Demo mode; live ToF integration is not established by the screenshot. The Sharp analog sensor is a separate tested ADC input. |
+| IMU Data Visualization | Displays roll, pitch, total tilt, acceleration, angular velocity, and gravity direction, with time-series plots for monitoring motion and balance. |
+| BH1750 Light Data Visualization | Displays light intensity in lux, ambient baseline, cover threshold, and cover duration, with a light intensity plot. The interface supports a two-second cover-to-home command. |
+| Connection and Status | Provides WebSocket connection controls and displays servo voltage, joint feedback, telemetry, and control-loop status. |
+
+Demo mode uses synthetic data without sending servo commands, while Live mode is used for robot communication. The dashboard displays 14 joint feedback channels, including the ten leg joints specified in HRS-01. The dashboard screenshot below shows the interface in Demo mode. This local control website is separate from the public GitHub Pages project report.
+
+![MicroDuck Control Website — dashboard in Demo mode](images/final/microduck_dashboard.png)
+
+### SRS and HRS Validation Summary
+
+**SRS:** MuJoCo keyboard-controlled motion was verified (SRS-04). Historical telemetry showed attitude update rates of 48.88–50.00 Hz and inclination-protection events near 20 degrees (SRS-02 and SRS-03), providing partial evidence for the software requirements. Startup duration, exact IMU update timing, stopping latency, BH1750 acquisition, and LED timing have not been fully documented in separate final tests. See [MVP SRS Validation](#4-srs-validation) for earlier evidence.
+
+**HRS:** The ten-leg-servo mounting arrangement was verified (HRS-01), and the team demonstrated at least ten consecutive steps and 30 seconds of standing (HRS-03 and HRS-04). The Sharp sensor passed team testing (HRS-05). Complete quantitative records for the distance accuracy criterion, multi-servo reliability, paired light readings, and LED indication are not available. See [MVP HRS Validation](#5-hrs-validation) for earlier evidence. The original SRS and HRS tables remain unchanged.
+
+### Conclusion
+
+Our final project combines bipedal locomotion, object pickup, embedded control, AI model deployment, and a browser-based monitoring interface. We achieved standing, walking, sitting, standing up, and object pickup, while the website enables motion control, live pose synchronization, and IMU, ToF, and light data visualization. The main challenge was achieving stable motion while integrating hardware and software. Using the Radxa 3E for AI inference and the ATmega328 for low-level control addressed the model's computational requirements. Through this project, we gained practical experience in embedded systems, sensor processing, serial communication, and hardware–software integration. Future work includes improving motion reliability, grasping, and quantitative safety validation.
 
 ## References
+
+- [Project repository](https://github.com/upenn-embedded/ese5190f26-finalproject-t29)
+- [MuJoCo documentation](https://mujoco.readthedocs.io/)
