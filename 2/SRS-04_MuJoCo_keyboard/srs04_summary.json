@@ -1,0 +1,45 @@
+{
+  "forward (W)": {
+    "window_s": [
+      3.02,
+      7.32
+    ],
+    "cmd_vx": 0.15,
+    "cmd_wz": 0.0,
+    "measured_vx_m_s": 0.084,
+    "measured_wz_rad_s": 0.032
+  },
+  "backward (X)": {
+    "window_s": [
+      15.32,
+      19.62
+    ],
+    "cmd_vx": -0.15,
+    "cmd_wz": 0.0,
+    "measured_vx_m_s": -0.06,
+    "measured_wz_rad_s": 0.043
+  },
+  "turn left (A)": {
+    "window_s": [
+      27.62,
+      31.86
+    ],
+    "cmd_vx": 0.0,
+    "cmd_wz": 0.5,
+    "measured_vx_m_s": 0.002,
+    "measured_wz_rad_s": 0.307
+  },
+  "turn right (D)": {
+    "window_s": [
+      40.34,
+      44.58
+    ],
+    "cmd_vx": 0.0,
+    "cmd_wz": -0.5,
+    "measured_vx_m_s": -0.001,
+    "measured_wz_rad_s": -0.198
+  },
+  "fell": false,
+  "min_base_height_m": 0.115,
+  "final_state": "standing"
+}

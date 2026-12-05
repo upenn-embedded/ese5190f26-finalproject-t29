@@ -1,0 +1,46 @@
+home_finished_mono,held_s,ended_by,tilt_at_end_deg,stood_upright
+2041.2,454.0,begin walk,2.4,True
+636.8,162.0,begin home,89.61,False
+613.9,131.4,begin home,6.99,True
+1950.6,86.3,begin home,89.66,False
+335.9,68.5,begin home,95.57,False
+1328.4,55.9,begin home,48.67,False
+348.5,53.4,servo dropout,,False
+848.1,46.7,exit,,False
+408.7,45.0,begin home,56.82,False
+803.1,40.7,begin home,111.06,False
+749.6,36.1,begin walk,6.73,True
+1432.0,29.7,begin walk,5.54,True
+1388.5,28.0,begin home,96.99,False
+261.9,27.7,begin sitstand,4.54,True
+310.5,21.2,begin home,47.36,False
+1741.7,17.5,servo dropout,,False
+494.2,16.5,begin sitstand,3.71,True
+329.0,15.2,begin home,5.92,True
+291.2,15.0,begin home,98.08,False
+1717.3,13.9,begin sitstand,7.46,True
+808.2,13.5,begin sitstand,4.13,True
+1686.8,9.2,begin home,7.19,True
+458.1,8.7,begin walk,3.57,True
+1316.5,7.6,begin home,89.06,False
+250.3,7.3,begin home,3.2,True
+2529.7,7.3,begin grab,3.78,True
+1420.9,6.8,begin home,2.67,True
+306.0,5.9,begin sitstand,5.04,True
+558.7,5.3,begin walk,7.79,True
+1664.5,5.0,begin home,6.27,True
+1571.5,4.0,begin sitstand,6.27,True
+1700.2,3.9,begin walk,8.09,True
+1220.5,3.6,begin walk,4.34,True
+2509.8,3.0,begin home,2.79,True
+13305.9,2.9,begin walk,8.29,True
+2517.1,2.8,begin sitstand,3.92,True
+1673.7,1.5,begin sitstand,5.84,True
+527.9,1.4,begin grab,4.32,True
+1944.9,1.4,begin home,2.97,True
+523.3,0.3,begin home,3.89,True
+834.7,0.2,begin grab,3.13,True
+1240.3,0.2,begin home,3.86,True
+1244.8,0.1,servo dropout,,False
+1257.3,0.1,servo dropout,,False
+850.4,-725.5,ready,,False

@@ -1,0 +1,4 @@
+reference_distance_m,sharp_equivalent_voltage_v,ideal_adc_code_10bit_5v,source
+0.20,1.300,266,DATASHEET_MODEL
+0.40,0.740,151,DATASHEET_MODEL
+0.60,0.510,104,DATASHEET_MODEL

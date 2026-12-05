@@ -1,0 +1,4 @@
+log,last_logged_tilt_deg,tilt_at_abort_deg,crossing_to_stop_ms,walk_seconds_before
+0054-walk,19.3,23.1,<= 20 (same control tick),1.98
+0059-walk,19.4,21.6,<= 20 (same control tick),9.54
+0086-walk,19.6,22.5,<= 20 (same control tick),7.86

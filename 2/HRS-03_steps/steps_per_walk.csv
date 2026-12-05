@@ -1,0 +1,17 @@
+log,result,commanded_s,gait_cycles,steps_est,step_hz,left_knee_pp_deg,right_knee_pp_deg,max_tilt_deg,fell,finished_normally
+0009-walk,"stopped, heading +52 deg",3.5,8,16,4.52,11.4,16.1,11.1,False,True
+0014-walk,"stopped, heading -9 deg",10.7,14,28,2.61,13.7,16.1,10.9,False,True
+0015-walk,"stopped, heading +37 deg",2.9,6,12,4.18,12.1,13.9,9.6,False,True
+0016-walk,"stopped, heading +18 deg",5.6,15,30,5.33,11.2,13.4,15.1,False,True
+0019-walk,"stopped, heading -4 deg",4.0,9,18,4.52,13.6,20.0,9.4,False,True
+0021-walk,"stopped, heading +5 deg",3.1,7,14,4.53,15.4,19.9,8.4,False,True
+0022-walk,"stopped, heading -4 deg",8.5,21,42,4.94,21.2,24.8,13.1,False,True
+0033-walk,"ABORTED: Abort: servo(s) missing / alarm: [31, 32, 33, 10, 1",12.2,22,44,3.6,14.5,18.7,8.2,False,False
+0045-walk,"stopped, heading +59 deg",5.2,10,20,3.87,16.6,19.5,8.3,False,True
+0046-walk,ABORTED: Abort: servo(s) missing / alarm: [34] (holding the ,6.6,11,22,3.35,16.1,21.0,8.7,False,False
+0053-walk,"stopped, heading -27 deg",3.1,6,12,3.83,12.9,18.5,8.3,False,True
+0054-walk,ABORTED: Abort: walking tilt protection: 23.1 deg (holding t,2.0,4,8,3.97,23.1,25.9,19.3,True,False
+0059-walk,ABORTED: Abort: walking tilt protection: 21.6 deg (holding t,7.6,14,28,3.69,13.2,17.5,19.4,True,False
+0070-walk,"ABORTED: Abort: servo(s) missing / alarm: [11, 12, 13, 14, 3",10.8,8,16,1.48,0.3,0.4,6.3,False,False
+0079-walk,"stopped, heading +161 deg",5.1,10,20,3.92,12.3,19.0,9.4,False,True
+0086-walk,ABORTED: Abort: walking tilt protection: 22.5 deg (holding t,6.5,11,22,3.41,11.1,17.0,19.6,True,False

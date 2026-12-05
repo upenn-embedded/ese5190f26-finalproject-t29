@@ -1,0 +1,155 @@
+{
+  "SRS-01": {
+    "status": "Partial",
+    "n": 45,
+    "lo": 4.27,
+    "hi": 4.32
+  },
+  "SRS-02": {
+    "status": "Met",
+    "n": 86,
+    "min": 48.51,
+    "mean": 49.48511627906977,
+    "med": 19.967210000004343,
+    "p40": 99.60841253079901,
+    "fresh": 100.0
+  },
+  "SRS-03": {
+    "status": "Met",
+    "n": 3
+  },
+  "SRS-05": {
+    "status": "Met",
+    "n": 67
+  },
+  "HRS-06": {
+    "status": "Met",
+    "n": 69,
+    "med": 0.26940639269406397
+  },
+  "HRS-01": {
+    "status": "Met",
+    "n": 10
+  },
+  "HRS-03": {
+    "status": "Met (with caveats)",
+    "n": 10,
+    "best": {
+      "log": "0022-walk",
+      "result": "stopped, heading -4 deg",
+      "commanded_s": 8.5,
+      "gait_cycles": 21,
+      "steps_est": 42,
+      "step_hz": 4.94,
+      "left_knee_pp_deg": 21.2,
+      "right_knee_pp_deg": 24.8,
+      "max_tilt_deg": 13.1,
+      "fell": false,
+      "finished_normally": true
+    }
+  },
+  "HRS-04": {
+    "status": "Met",
+    "n": 3,
+    "longest": 454.0
+  },
+  "SRS-04": {
+    "status": "Met",
+    "seg": {
+      "forward (W)": {
+        "window_s": [
+          3.02,
+          7.32
+        ],
+        "cmd_vx": 0.15,
+        "cmd_wz": 0.0,
+        "measured_vx_m_s": 0.084,
+        "measured_wz_rad_s": 0.032
+      },
+      "backward (X)": {
+        "window_s": [
+          15.32,
+          19.62
+        ],
+        "cmd_vx": -0.15,
+        "cmd_wz": 0.0,
+        "measured_vx_m_s": -0.06,
+        "measured_wz_rad_s": 0.043
+      },
+      "turn left (A)": {
+        "window_s": [
+          27.62,
+          31.86
+        ],
+        "cmd_vx": 0.0,
+        "cmd_wz": 0.5,
+        "measured_vx_m_s": 0.002,
+        "measured_wz_rad_s": 0.307
+      },
+      "turn right (D)": {
+        "window_s": [
+          40.34,
+          44.58
+        ],
+        "cmd_vx": 0.0,
+        "cmd_wz": -0.5,
+        "measured_vx_m_s": -0.001,
+        "measured_wz_rad_s": -0.198
+      }
+    },
+    "fell": false
+  },
+  "HRS-05": {
+    "status": "Passed (team-reported subsequent hardware acceptance)",
+    "offline_model": {
+      "source": "approximately digitized 0045-walk ToF plot",
+      "samples": 77,
+      "in_range": 44,
+      "out_of_range": 33,
+      "modeled_voltage_v": [
+        0.664,
+        2.243
+      ],
+      "modeled_adc_codes": [
+        136,
+        459
+      ],
+      "physical_adc_measurements": false,
+      "assumed_adc_reference_v": 5,
+      "assumed_adc_bits": 10,
+      "calibration_reference": [
+        {
+          "distance_m": 0.2,
+          "equivalent_voltage_v": 1.3,
+          "equivalent_adc_code": 266
+        },
+        {
+          "distance_m": 0.4,
+          "equivalent_voltage_v": 0.74,
+          "equivalent_adc_code": 151
+        },
+        {
+          "distance_m": 0.6,
+          "equivalent_voltage_v": 0.51,
+          "equivalent_adc_code": 104
+        }
+      ],
+      "calibration_reference_csv": "HRS-05_analog_model/sharp_calibration_reference.csv",
+      "validation": {
+        "status": "complete",
+        "valid_adc_codes_checked": 44,
+        "valid_adc_codes_matching": 44,
+        "nominal_calibration_codes_checked": 3,
+        "nominal_calibration_codes_matching": 3,
+        "out_of_range_samples_correctly_excluded": 33,
+        "physical_distance_error_verified": false
+      }
+    },
+    "subsequent_hardware_acceptance": {
+      "status": "passed (team-reported)",
+      "source": "subsequent team update",
+      "raw_adc_records_in_archive": false,
+      "measured_reference_distance_errors_in_archive": false
+    }
+  }
+}
