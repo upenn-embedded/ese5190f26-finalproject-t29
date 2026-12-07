@@ -1298,7 +1298,45 @@ The board has no real-time clock; the source evidence reports incorrect wall-clo
 
 ### Conclusion
 
-Our final project combines bipedal locomotion, object pickup, embedded control, AI model deployment, and a browser-based monitoring interface. We achieved standing, walking, sitting, standing up, and object pickup, while the website enables motion control, live pose synchronization, and IMU, ToF, and light data visualization. The main challenge was achieving stable motion while integrating hardware and software. Using the Radxa 3E for AI inference and the ATmega328 for low-level control addressed the model's computational requirements. Through this project, we gained practical experience in embedded systems, sensor processing, serial communication, and hardware–software integration. The archived evidence supports eight of thirteen requirements (one with measurement caveats), with one partially met. Including the team-reported subsequent HRS-05 acceptance, nine are reported met, one partially met, and three outstanding. Future work includes improving power and servo-bus reliability, retaining the later Sharp test records and completing LED output, and independently measuring safety-response timing and repeated motion performance.
+Our final project successfully combines bipedal locomotion,
+object pickup, embedded control, AI model deployment, and
+a browser-based monitoring interface. We achieved standing,
+walking, sitting, standing up, and object pickup. We are
+particularly proud of integrating the physical robot with
+a digital twin that supports real-time pose synchronization,
+motion control, and IMU, ToF, and light data visualization.
+
+Through this project, we gained practical experience in
+embedded systems, sensor processing, serial communication,
+AI model deployment, and hardware–software integration.
+We also learned that developing individual subsystems is
+very different from integrating them into a complete,
+functional robotic system.
+
+One major design change was using the Radxa 3E for AI
+inference because the ATmega328 could not run the model
+at the required speed. The ATmega328 was instead used for
+low-level hardware control. Achieving stable bipedal motion,
+maintaining reliable servo communication, and dealing with
+unexpected power-loss and reboot events were significant
+challenges during integration.
+
+If we were to repeat this project, we would begin power
+system testing, communication reliability testing, and
+subsystem integration earlier. We would also establish a
+more systematic validation and data-recording process
+throughout development.
+
+The archived evidence supports eight of thirteen requirements,
+with one partially met. Including the team-reported
+subsequent HRS-05 hardware acceptance, nine requirements
+are reported met, one partially met, and three outstanding.
+
+Future work includes improving walking and grasping
+reliability, strengthening power and servo-bus stability,
+retaining the Sharp hardware test records, completing the
+LED status indication, and conducting more quantitative
+tests of motion performance and safety-response timing.
 
 ## References
 
