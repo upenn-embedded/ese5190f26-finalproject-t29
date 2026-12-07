@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Yellow Duck Robot — ESE 5190 Team T29 final project, demonstration, hardware and software validation, and engineering reflection." name="description"/><title>Yellow Duck Robot | ESE 5190 Team T29</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#252d30;background:#f7f7f2}a{color:#225b53;text-underline-offset:3px}a:hover{color:#a65a16}img,video{display:block;max-width:100%;height:auto}video{width:100%;max-height:650px;background:#172525;border-radius:14px}header{position:sticky;top:0;z-index:5;background:#f7f7f2f5;border-bottom:1px solid #d8dfd7;backdrop-filter:blur(12px)}.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:13px 24px;gap:18px;flex-wrap:wrap}.brand{font-weight:850;letter-spacing:.1em;text-decoration:none;color:#173d36;white-space:nowrap}.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem}.navlinks a{text-decoration:none;font-weight:650}.wrap{max-width:1180px;margin:auto;padding:0 24px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center;padding:74px 0 56px}.eyebrow{font-size:.75rem;letter-spacing:.16em;font-weight:800;color:#35675c;text-transform:uppercase}.hero h1{font-size:clamp(3rem,7.5vw,6.6rem);line-height:.97;letter-spacing:-.065em;margin:18px 0 24px;color:#173d36}.hero p{font-size:1.13rem;max-width:620px;color:#4a5b56}.hero figure{margin:0;background:#e7eadf;padding:12px;border-radius:26px;transform:rotate(1deg)}.hero figure img{width:100%;height:420px;object-fit:contain;background:#e5e5dc;border-radius:18px}.hero figcaption{font-size:.8rem;padding:10px 8px 0;color:#42544c}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;text-decoration:none;border:1px solid #225b53;padding:10px 17px;border-radius:8px;font-weight:700}.btn.primary{background:#225b53;color:white}.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#193e37;color:#fff;border-radius:16px;overflow:hidden;margin-bottom:24px}.stat{padding:24px;border-right:1px solid #ffffff30}.stat:last-child{border:0}.stat strong{font-size:2.1rem;display:block;color:#f5d775;line-height:1.2}.stat small{display:block;color:#e1e9df}section{padding:52px 0;border-bottom:1px solid #dce1d8}section h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.1;color:#173d36;letter-spacing:-.035em;margin:9px 0 18px}.intro{max-width:820px;color:#52615b}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}.gallery figure,.panel{margin:0;background:#fff;border:1px solid #dce1d8;border-radius:14px;overflow:hidden}.gallery img{width:100%;height:255px;object-fit:contain;background:#edf0e9}.gallery figcaption{padding:14px;font-size:.88rem;line-height:1.4}.panel{padding:22px}.panel h3{margin:0 0 8px;color:#173d36}.panel p{margin:8px 0}.small{font-size:.86rem;color:#586860}.callout{background:#f3ead3;border-left:4px solid #b6842b;padding:14px 18px;border-radius:5px;margin:20px 0;color:#564b33}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}.test{display:flex;flex-direction:column;gap:8px}.test h3{font-size:1.14rem;line-height:1.35}.test img{width:100%;max-height:310px;object-fit:contain;background:white;border:1px solid #edf0e9;border-radius:7px}.tag{align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.03em;border-radius:5px;padding:3px 8px;background:#e7efe7;color:#235943}.tag.partial{background:#f5e7cc;color:#79571c}.tag.fail{background:#f2e2de;color:#843c34}.tag.reported{background:#e8e9ef;color:#44516c}.links{font-size:.85rem;display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}.arch{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:24px 0}.node{border:1px solid #aebfb4;background:#eaf0e8;border-radius:12px;padding:20px;text-align:center}.node strong{display:block;color:#193e37;font-size:1.1rem}.arrow{font-weight:750;color:#35675c;text-align:center}.subsystems{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.subsystems .node{text-align:left}.dashboard{background:#fff;border:1px solid #dce1d8;padding:12px;border-radius:14px;margin:22px 0}.dashboard img{width:100%;max-height:850px;object-fit:contain}.dashboard figcaption{padding:8px 4px;font-size:.85rem;color:#586860}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.features h3{font-size:1rem;margin:0 0 5px}.features p{font-size:.9rem;margin:0;color:#4c5a54}.features article{background:white;border:1px solid #dce1d8;border-radius:10px;padding:16px}.team{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.team h3{font-size:1.1rem;margin:0 0 5px}.team p{margin:0;font-size:.9rem}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;font-size:.9rem}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid #e1e5df}th{background:#e9efe7;color:#173d36}footer{padding:28px 0 42px;color:#54615a;font-size:.85rem}.skip{position:absolute;left:-999px}.skip:focus{left:15px;top:15px;background:white;padding:10px;z-index:9}a:focus-visible{outline:3px solid #d39731;outline-offset:3px}@media(max-width:800px){.hero{grid-template-columns:1fr;gap:25px;padding:40px 0}.hero figure img{height:350px}.gallery,.features,.team{grid-template-columns:repeat(2,1fr)}.navlinks{gap:10px}.stats .stat{padding:15px}.stat strong{font-size:1.6rem}.cards,.two{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.subsystems{grid-template-columns:1fr}.gallery img{height:200px}}@media(max-width:460px){.wrap{padding:0 15px}.nav{padding:10px 15px}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid #ffffff30}.gallery,.features,.team{grid-template-columns:1fr}.hero figure img{height:300px}section{padding:36px 0}}@media print{header,.actions,.skip{display:none}body{background:white;color:black}.hero{padding:10px 0}.hero h1{font-size:44px}.panel,.gallery figure,.test{break-inside:avoid}section{padding:20px 0}.stats{color:black;background:white;border:1px solid #ccc}.stat strong,.stat small{color:black}a{color:black}video{display:none}}
+.detailed-tests{grid-template-columns:1fr;gap:24px}.detailed-tests .test{padding:clamp(18px,3vw,32px);gap:9px}.detailed-tests .test h3{font-size:1.45rem}.detailed-tests .test img{max-height:none;width:100%;max-width:960px;margin:8px auto}.detailed-tests .test table{font-size:.95rem}.detailed-tests .test p{max-width:100%;overflow-wrap:anywhere}.validation-summary{margin:24px 0}.video-detail{margin-top:24px}#conclusion h3{color:#173d36;margin-top:24px;margin-bottom:5px}@media print{.detailed-tests .test{break-inside:auto}.detailed-tests img{break-inside:avoid}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main navigation" class="nav"><a class="brand" href="#top">YELLOW DUCK / T29</a><div class="navlinks"><a href="#video">Video</a><a href="#images">Images</a><a href="#system">System</a><a href="#dashboard">Dashboard</a><a href="#srs">SRS</a><a href="#hrs">HRS</a><a href="#conclusion">Conclusion</a><a href="full-report.html">Full report</a></div></nav></header>
+<main class="wrap" id="main"><div class="hero" id="top"><div><div class="eyebrow">University of Pennsylvania · ESE 5190 · Fall 2026</div><h1>Yellow Duck<br/>Robot.</h1><p>A bipedal robot combining AI-based motion generation, bare-metal embedded control, and a browser-based digital twin. Built to stand, walk, sit, stand up again, and pick up objects.</p><div class="actions"><a class="btn primary" href="#video">Watch the final demo</a><a class="btn" href="full-report.html">Read the complete report</a><a class="btn" href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29">GitHub repository</a></div></div><figure><img alt="Physical Yellow Duck robot standing on both orange feet" src="images/mvp/01_robot_overall.jpg"/><figcaption>Our assembled prototype · Team T29</figcaption></figure></div>
+<div class="stats"><div class="stat"><strong>10</strong><small>Leg servos · five per leg</small></div><div class="stat"><strong>49.49 Hz</strong><small>Mean logged IMU/controller update rate</small></div><div class="stat"><strong>~32 s</strong><small>Final demonstration video</small></div></div>
+<section id="video"><div class="eyebrow">01 / Final report</div><h2>Final project video</h2><p class="intro">The final demonstration combines physical walking, sitting and standing-up movements, and the object-pickup motion. The video is under the five-minute course limit.</p><video aria-label="Yellow Duck Robot final demonstration" controls="" playsinline="" preload="metadata"><source src="videos/final_demo.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="videos/final_demo.mp4">Open the MP4.</a></video><p><a href="videos/final_demo.mp4">Open or download the final demonstration video (MP4)</a> · <a href="videos/mvp/02_standing.mp4">30-second standing test</a></p><div class="two video-detail"><article class="panel"><h3>What the demonstration shows</h3><p>The approximately 32-second compilation shows physical walking, a seated-to-standing transition and the object-pickup motion. The video demonstrates motion capability; it is not itself a calibrated measurement of walking distance, obstacle stopping or grasp reliability.</p></article><article class="panel"><h3>Additional physical test evidence</h3><p><a href="videos/mvp/01_walking.mp4">Walking test (13.37 s)</a> — supports the reported consecutive-step test.</p><p><a href="videos/mvp/02_standing.mp4">Standing test (30.77 s)</a> — direct evidence for HRS-04.</p><p><a href="videos/mvp/03_sit_stand.mp4">Sit–stand test (10.07 s)</a> — one complete cycle, not three consecutive cycles.</p></article></div></section>
+<section id="images"><div class="eyebrow">02 / Final report</div><h2>Final product images</h2><p class="intro">The physical prototype and its internal mechanical and electrical assemblies. Click any photograph for the original image.</p><div class="gallery"><figure><a href="images/mvp/01_robot_overall.jpg"><img alt="Assembled robot" loading="lazy" src="images/mvp/01_robot_overall.jpg"/></a><figcaption><strong>Assembled robot</strong><br/>Overall prototype with head, body, and actuated legs.</figcaption></figure><figure><a href="images/mvp/02_control_board.jpg"><img alt="Control electronics" loading="lazy" src="images/mvp/02_control_board.jpg"/></a><figcaption><strong>Control electronics</strong><br/>Stacked control boards and internal wiring; onboard LEDs are power/status indicators, not the planned application LED.</figcaption></figure><figure><a href="images/mvp/03_leg_wiring.jpg"><img alt="Leg assembly" loading="lazy" src="images/mvp/03_leg_wiring.jpg"/></a><figcaption><strong>Leg assembly</strong><br/>Servo harness connections and mechanical leg structure.</figcaption></figure><figure><a href="images/mvp/04_head_wiring.jpg"><img alt="Head assembly" loading="lazy" src="images/mvp/04_head_wiring.jpg"/></a><figcaption><strong>Head assembly</strong><br/>Servo mounting, 3D-printed support and cable routing.</figcaption></figure></div><div class="two video-detail"><article class="panel"><h3>Mechanical implementation</h3><p>The leg assembly uses five actuated joints per side. The latest mapping accounts for ten HD-1910 leg servos, with head/neck and mouth servos separate from the leg count. The head photograph documents the internal mounting and cable routing.</p></article><article class="panel"><h3>Electrical implementation</h3><p>The internal photographs document the stacked control boards and servo harness connections. They complement the architecture diagram and the joint-mapping evidence in HRS-01. The illuminated board indicators are not evidence of the planned application-controlled LED.</p></article></div></section>
+<section id="system"><div class="eyebrow">Engineering overview</div><h2>From model inference to physical motion</h2><p class="intro">The project was inspired by a yellow duck robot demonstration. We adapted the idea into a bipedal prototype, separating high-level AI inference from low-level embedded control because the ATmega328 could not run the model at the required speed.</p><div class="arch"><div class="node"><strong>Radxa 3E · Linux host</strong>AI motion policy and joint-target generation</div><div class="arrow">← SPI →</div><div class="node"><strong>ATmega328-series AVR</strong>Bare-metal C · feedback and low-level hardware control</div></div><div class="subsystems"><div class="node"><strong>Inputs</strong>LSM6DSV IMU · BH1750 light · digital ToF ranging in the logs · Sharp analog input (later hardware acceptance reported)</div><div class="node"><strong>Interfaces</strong>I2C for digital sensors; SPI for host/AVR exchange; ADC for Sharp analog input; USART half-duplex for servo bus</div><div class="node"><strong>Outputs</strong>Coordinated serial bus servos for locomotion and pickup. The specified application LED is not implemented.</div></div><p class="small">Logical overview only; the final ToF board-level routing and exact power wiring are not independently verified. The complete README includes the full architecture and historical design records.</p><div class="two"><article class="panel"><h3>Embedded engineering</h3><p>AI model deployment, interrupts, and noise filtering/signal conditioning are the three selected topics. Final interrupt configuration, response timing, and specific filtering performance have not been separately documented.</p></article><article class="panel"><h3>Complexity &amp; integration</h3><p>Ten coordinated leg joints, physical balance, multiple sensor interfaces, AI inference, MuJoCo simulation, and the web dashboard extend beyond the course's Lab 3 Theremin baseline.</p></article></div></section>
+<section id="dashboard"><div class="eyebrow">Software &amp; system integration</div><h2>MicroDuck Control</h2><p class="intro">A browser-based interface for commanding the robot, visualizing its pose, and monitoring sensor data. The actual control application runs locally on the robot-connected system; this public report does not send motion commands.</p><figure class="dashboard"><a href="images/final/microduck_dashboard.png"><img alt="MicroDuck Control dashboard showing digital twin, motion controls, ToF heatmap, IMU and ambient light plots, and connection status" loading="lazy" src="images/final/microduck_dashboard.png"/></a><figcaption>Dashboard in Demo mode. Synthetic readings in this screenshot are not physical measurements.</figcaption></figure><div class="features"><article><h3>Digital twin</h3><p>Live joint feedback and IMU orientation drive the 3D model. Manually raising the physical head is reflected in the virtual pose.</p></article><article><h3>Motion commands</h3><p>Forward, backward, turn, stop, HOME, sit, stand, grasp and emergency-stop controls. Physical backward and turning motion remain unverified.</p></article><article><h3>ToF visualization</h3><p>Obstacle range, zones, update rate and an 8 × 8 heatmap. Separate live ToF logs show range variation; calibrated accuracy and obstacle stop remain unverified.</p></article><article><h3>IMU visualization</h3><p>Roll, pitch, tilt, acceleration, angular velocity, gravity direction and time-series plots.</p></article><article><h3>Light visualization</h3><p>BH1750 lux, ambient baseline, cover threshold and duration. A two-second cover triggers HOME.</p></article><article><h3>Connection &amp; diagnostics</h3><p>WebSocket controls, servo voltage, joint feedback, telemetry and control-loop status. Demo mode uses synthetic data; Live mode communicates with the robot.</p></article></div><p class="small">The local dashboard address is <code>http://127.0.0.1:8080/</code> on the machine running the application; it is not a public robot-control endpoint.</p></section>
+<section id="srs"><div class="eyebrow">03 / Final report</div><h2>SRS validation</h2><p class="intro">Six software requirements were evaluated against the December 5 evidence package. Four met, one partially met, and one not implemented. Methods, results, limitations and available test evidence are provided below.</p><p>Validation uses the December 5 evidence package from December 3–4 real-robot testing and a headless MuJoCo test. Each requirement below includes the original acceptance criterion, available test method, quantitative results, and evidence. Reported controller timing is distinguished from independently instrumented timing.</p><div class="tablewrap validation-summary"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Acceptance criterion</th>
+<th>Final verification result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS-01</td>
+<td>Self-test and standing within 5 s of power-on</td>
+<td>45 HOME runs: 4.27–4.32 s from command to verified standing; board boot and manual controller start are excluded.</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>SRS-02</td>
+<td>LSM6DSV acquisition and attitude update ≥ 25 Hz</td>
+<td>86 action logs, minimum 48.51 Hz, mean 49.49 Hz; nominal loop 50 Hz.</td>
+<td>Met</td>
+</tr>
+<tr>
+<td>SRS-03</td>
+<td>Inclination &gt; 20°: stop gait generation within 200 ms</td>
+<td>Three real walking aborts; the documented controller aborts gait in the threshold-crossing control tick (nominally ≤ 20 ms).</td>
+<td>Met (control-loop evidence)</td>
+</tr>
+<tr>
+<td>SRS-04</td>
+<td>Keyboard-driven forward, backward and turning motion in MuJoCo</td>
+<td>New headless test with W/X/A/D/Space; all directions responded, no fall.</td>
+<td>Met</td>
+</tr>
+<tr>
+<td>SRS-05</td>
+<td>BH1750 light acquisition over I2C</td>
+<td>Bus 5, address 0x23, nominal 10 Hz; 67 runs contain lux readings.</td>
+<td>Met</td>
+</tr>
+<tr>
+<td>SRS-06</td>
+<td>LED illuminates for 2 s after return to initial state</td>
+<td>HOME completion event exists, but LED hardware and drive are not implemented.</td>
+<td>Not implemented</td>
+</tr>
+</tbody>
+</table></div><div class="cards detailed-tests"><article class="panel test" id="srs-01"><span class="tag partial">Partial</span><h3>SRS-01 — Startup self-test and HOME timing</h3><p><strong>Acceptance criterion: </strong>Self-test and standing within 5 s of power-on</p><p><strong>Method:</strong> Review startup self-test records and measure time from each HOME command to the verified standing pose. HOME checks joint position error and torque; four startup self-tests are reported in the source evidence.</p>
+<p><strong>Result:</strong> All 45 HOME transitions took 4.27–4.32 s, with joint error 0.28–2.59° and the torque check covering all 15 servos. This does not satisfy the full power-on criterion: Linux boot and manual startup take longer than 5 s. <strong>Partial.</strong></p>
+<p><a href="2/SRS-01_startup_home/home_time.png"><img alt="SRS-01 HOME duration and joint error distributions" loading="lazy" src="2/SRS-01_startup_home/home_time.png"/></a></p>
+<p><em>Figure 5. HOME command-to-standing time and final joint error for 45 real-robot trials.</em></p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/SRS-01_startup_home/README.md">test description</a> · <a href="2/SRS-01_startup_home/home_runs.csv">HOME timing CSV</a>.</p>
+</article><article class="panel test" id="srs-02"><span class="tag">Met</span><h3>SRS-02 — IMU acquisition and attitude update rate</h3><p><strong>Acceptance criterion: </strong>LSM6DSV acquisition and attitude update ≥ 25 Hz</p><p><strong>Method:</strong> Compute the update frequency per action log using the recorded timestamps; examine successive tick intervals and changes in gyroscope readings. The evidence describes LSM6DSV acquisition and gravity estimation on each nominal 50 Hz control tick.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Action logs analyzed</td>
+<td style="text-align:right">86</td>
+</tr>
+<tr>
+<td>Minimum / mean update rate</td>
+<td style="text-align:right">48.51 / 49.49 Hz</td>
+</tr>
+<tr>
+<td>Median sample interval</td>
+<td style="text-align:right">19.97 ms</td>
+</tr>
+<tr>
+<td>Intervals ≤ 40 ms</td>
+<td style="text-align:right">99.61% of 22,728</td>
+</tr>
+<tr>
+<td>Longest observed gap</td>
+<td style="text-align:right">106 ms</td>
+</tr>
+<tr>
+<td>Ticks with changed gyro data</td>
+<td style="text-align:right">100%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result: Met.</strong> All run-average update rates exceed 25 Hz. Occasional late ticks remain; the result establishes the controller's acquisition/update rate, not independently measured internal IMU output-data-rate timing.</p>
+<p><a href="2/SRS-02_IMU_rate/imu_rate.png"><img alt="SRS-02 IMU sample intervals and per-run rates" loading="lazy" src="2/SRS-02_IMU_rate/imu_rate.png"/></a></p>
+<p><em>Figure 6. Logged sample-interval distribution and update rate across 86 real action logs.</em></p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/SRS-02_IMU_rate/README.md">test description</a> · <a href="2/SRS-02_IMU_rate/imu_rate_per_log.csv">per-log CSV</a>.</p>
+</article><article class="panel test" id="srs-03"><span class="tag">Met · control-loop evidence</span><h3>SRS-03 — Inclination-triggered gait protection</h3><p><strong>Acceptance criterion: </strong>Inclination &gt; 20°: stop gait generation within 200 ms</p><p><strong>Method:</strong> Review the documented 50 Hz controller logic and three real walking aborts. When estimated inclination exceeds 20°, the documented <code>Walk.step</code> → <code>Abort</code> → <code>abort()</code> path stops gait generation in that control tick. The final aborting tick is not stored as a regular row; its inclination comes from the abort reason.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Trial</th>
+<th style="text-align:right">Last logged inclination</th>
+<th style="text-align:right">Inclination at abort</th>
+<th style="text-align:right">Nominal crossing-to-gait-stop bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0054-walk</td>
+<td style="text-align:right">19.3°</td>
+<td style="text-align:right">23.1°</td>
+<td style="text-align:right">≤ 20 ms</td>
+</tr>
+<tr>
+<td>0059-walk</td>
+<td style="text-align:right">19.4°</td>
+<td style="text-align:right">21.6°</td>
+<td style="text-align:right">≤ 20 ms</td>
+</tr>
+<tr>
+<td>0086-walk</td>
+<td style="text-align:right">19.6°</td>
+<td style="text-align:right">22.5°</td>
+<td style="text-align:right">≤ 20 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result: Met based on control-loop evidence.</strong> The documented same-tick gait abort is within the 200 ms requirement under nominal timing. The bound is derived from the controller period and abort behavior, not a separately instrumented latency measurement; it does not establish the time for mechanical joints to become stationary.</p>
+<p><a href="2/SRS-03_tilt_stop/tilt_stop_cases.png"><img alt="SRS-03 inclination traces and gait abort points" loading="lazy" src="2/SRS-03_tilt_stop/tilt_stop_cases.png"/></a></p>
+<p><em>Figure 7. Three real walking tests with inclination exceeding the 20° limit and a recorded protection abort.</em></p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/SRS-03_tilt_stop/README.md">test description</a> · <a href="2/SRS-03_tilt_stop/tilt_stop_cases.csv">abort cases CSV</a>.</p>
+</article><article class="panel test" id="srs-04"><span class="tag">Met · simulation</span><h3>SRS-04 — MuJoCo keyboard control</h3><p><strong>Acceptance criterion: </strong>Keyboard-driven forward, backward and turning motion in MuJoCo</p><p><strong>Method:</strong> Run the supplied headless simulation test using the same key codes as the interactive controller: W×6, Space, X×6, Space, A×5, Space, D×5, Space. Record base velocity and trajectory.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Requested linear / angular velocity</th>
+<th>Measured linear / angular velocity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward (W)</td>
+<td>0.15 m/s / 0 rad/s</td>
+<td>0.084 m/s / 0.032 rad/s</td>
+</tr>
+<tr>
+<td>Backward (X)</td>
+<td>−0.15 m/s / 0 rad/s</td>
+<td>−0.060 m/s / 0.043 rad/s</td>
+</tr>
+<tr>
+<td>Left (A)</td>
+<td>0 m/s / 0.5 rad/s</td>
+<td>0.002 m/s / 0.307 rad/s</td>
+</tr>
+<tr>
+<td>Right (D)</td>
+<td>0 m/s / −0.5 rad/s</td>
+<td>−0.001 m/s / −0.198 rad/s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result: Met (simulation).</strong> Forward travel was approximately 0.37 m, backward travel approximately 0.25 m; both turn commands produced the expected angular-velocity signs. The minimum base height was 0.115 m, no fall was recorded, and the final state was <code>standing</code>. This is not a physical backward-walking or turning test.</p>
+<p><a href="2/SRS-04_MuJoCo_keyboard/srs04_keyboard_drive.png"><img alt="SRS-04 simulated keyboard-driven trajectory and velocity response" loading="lazy" src="2/SRS-04_MuJoCo_keyboard/srs04_keyboard_drive.png"/></a></p>
+<p><em>Figure 8. MuJoCo base trajectory and commanded versus measured velocities.</em></p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/SRS-04_MuJoCo_keyboard/README.md">test description</a> · <a href="2/SRS-04_MuJoCo_keyboard/key_presses.csv">key presses</a> · <a href="2/SRS-04_MuJoCo_keyboard/srs04_summary.json">summary JSON</a> · <a href="2/SRS-04_MuJoCo_keyboard/srs04_run.json">full simulation trace</a> · <a href="2/SRS-04_MuJoCo_keyboard/srs04_keyboard_test.py">test script</a>.</p>
+</article><article class="panel test" id="srs-05"><span class="tag">Met</span><h3>SRS-05 — BH1750 light acquisition through I2C</h3><p><strong>Acceptance criterion: </strong>BH1750 light acquisition over I2C</p><p><strong>Method:</strong> Review the documented daemon configuration and the logged lux values. The BH1750 is read through <code>/dev/i2c-5</code> (address <code>0x23</code>) in continuous high-resolution mode every fifth nominal 50 Hz control tick.</p>
+<p><strong>Result: Met.</strong> The configured acquisition rate is 10 Hz; 67 real action logs contain BH1750 readings from 1.7 to 449.2 lx. The sensor data is also streamed to the web dashboard. The rate is a configured polling rate rather than a separate bus-timing measurement.</p>
+<p><a href="2/SRS-05_BH1750_I2C/bh1750_readings.png"><img alt="SRS-05 BH1750 example trace and per-run lux range" loading="lazy" src="2/SRS-05_BH1750_I2C/bh1750_readings.png"/></a></p>
+<p><em>Figure 9. Example light-intensity trace and measured lux ranges across the recorded runs.</em></p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/SRS-05_BH1750_I2C/README.md">test description</a> · <a href="2/SRS-05_BH1750_I2C/bh1750_per_log.csv">per-log lux CSV</a>.</p>
+</article><article class="panel test" id="srs-06"><span class="tag fail">Not implemented</span><h3>SRS-06 — Two-second LED indication</h3><p><strong>Acceptance criterion: </strong>LED illuminates for 2 s after return to initial state</p><p><strong>Result: Not implemented.</strong> The controller already produces a HOME completion event, but no application LED is fitted or driven. A future implementation must connect the output, trigger it on HOME completion, and measure the two-second on-time. Existing onboard board indicators do not demonstrate this requirement.</p>
+</article></div></section>
+<section id="hrs"><div class="eyebrow">04 / Final report</div><h2>HRS validation</h2><p class="intro">Seven hardware requirements were evaluated. The archived evidence supports four met; later Sharp hardware acceptance is separately reported by the team. Power reliability and the application LED remain outstanding.</p><div class="tablewrap validation-summary"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Acceptance criterion</th>
+<th>Final verification result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HRS-01</td>
+<td>Ten leg servos, five joints per leg</td>
+<td>Ten HD-1910 leg servos mapped to IDs 10–14 and 20–24.</td>
+<td>Met</td>
+</tr>
+<tr>
+<td>HRS-02</td>
+<td>All ten servos move without MCU reset or sustained communication loss</td>
+<td>Servo bus dropouts and three board power-loss/reboot events reported; minimum reported servo voltage 7.4 V.</td>
+<td>Not met</td>
+</tr>
+<tr>
+<td>HRS-03</td>
+<td>≥ 10 consecutive steps on level ground with all ten leg servos</td>
+<td>Ten normally ended walks with ≥ 10 estimated alternating steps; best approximately 42 in 8.5 s.</td>
+<td>Met, with caveats</td>
+</tr>
+<tr>
+<td>HRS-04</td>
+<td>Standing in double support for ≥ 30 s without falling</td>
+<td>Three qualifying HOME holds: 454.0, 131.4 and 36.1 s, upright at the following action. Prior 30.77 s video retained.</td>
+<td>Met</td>
+</tr>
+<tr>
+<td>HRS-05</td>
+<td>Sharp GP2Y0A21YK0F ADC ranging error ≤ 0.05 m at 0.20, 0.40 and 0.60 m</td>
+<td>ToF-based model evaluation complete; subsequent Sharp hardware acceptance passed, as reported by the team. Separate measured errors are not supplied.</td>
+<td>Passed (team-reported)</td>
+</tr>
+<tr>
+<td>HRS-06</td>
+<td>BH1750 through I2C reads lower when covered</td>
+<td>All 69 covered observations below baseline; median ratio 0.27, maximum 0.49.</td>
+<td>Met</td>
+</tr>
+<tr>
+<td>HRS-07</td>
+<td>LED electrically connected and visibly indicates initial state</td>
+<td>No application LED fitted.</td>
+<td>Not implemented</td>
+</tr>
+</tbody>
+</table></div><div class="cards detailed-tests"><article class="panel test" id="hrs-01"><span class="tag">Met</span><h3>HRS-01 — Ten-servo leg layout</h3><p><strong>Acceptance criterion: </strong>Ten leg servos, five joints per leg</p><p><strong>Method:</strong> Inspect the joint mapping in the latest evidence and compare it with the assembled prototype and the simulation model. The actual map uses hip yaw, hip roll, hip pitch, knee and ankle joints on each side, rather than the original proposal's joint naming.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Joint</th>
+<th style="text-align:right">Left servo ID</th>
+<th style="text-align:right">Right servo ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hip yaw</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Hip roll</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td>Hip pitch</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>Knee</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">13</td>
+</tr>
+<tr>
+<td>Ankle</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result: Met.</strong> Ten HD-1910 leg servos are accounted for. Head/neck joints (IDs 30–33) and the mouth servo (ID 34) are separate from the leg count. The earlier assembly photographs remain supporting evidence.</p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/HRS-01_leg_servos/README.md">test description</a> · <a href="2/HRS-01_leg_servos/joint_table.csv">joint mapping CSV</a>.</p>
+</article><article class="panel test" id="hrs-02"><span class="tag fail">Not met</span><h3>HRS-02 — Power integrity and communication reliability</h3><p><strong>Acceptance criterion: </strong>All ten servos move without MCU reset or sustained communication loss</p><p><strong>Result: Not met.</strong> The team's evidence summary reports nine servo dropouts in walk 0033 and fourteen in sit/stand 0062, with other dropouts concentrated around IDs 10–14 and 34. Three board power-loss/reboot events occurred; reported minimum voltage was 7.4 V. A weak battery and a loose shared bus cable/connector are suspected contributors, not proven root causes. The full original event log is not included in the archive. Inspect power distribution and bus connectors, then repeat the simultaneous-motion and five-minute integration tests while recording voltage and communication errors.</p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/README.md#notes-for-the-report">failure notes in the evidence summary</a>.</p>
+</article><article class="panel test" id="hrs-03"><span class="tag">Met · with caveats</span><h3>HRS-03 — Continuous walking</h3><p><strong>Acceptance criterion: </strong>≥ 10 consecutive steps on level ground with all ten leg servos</p><p><strong>Method:</strong> Analyze alternating knee feedback from real walks. The supplied procedure removes a 0.5 s moving average and counts upward zero crossings on both legs; one gait cycle corresponds to two estimated steps. Only normally ended walks are counted as qualifying trials.</p>
+<p><strong>Result: Met, with caveats.</strong> Ten normally ended walks had at least ten estimated steps. The best trial, <code>0022-walk</code>, recorded 21 gait cycles (approximately 42 steps) in 8.5 s, 4.94 steps/s, left/right knee excursions of 21.2°/24.8° peak-to-peak and maximum inclination of 13.1°. Three tilt-protection aborts and three servo-dropout stops were excluded. The legacy gait has short, shuffling steps; step counts are estimates from joint motion rather than external foot-contact measurements.</p>
+<p><a href="2/HRS-03_steps/steps_0022-walk.png"><img alt="HRS-03 best walking trial joint feedback and tilt" loading="lazy" src="2/HRS-03_steps/steps_0022-walk.png"/></a></p>
+<p><em>Figure 10. Knee and hip-pitch feedback, tilt and commanded speed for trial 0022-walk.</em></p>
+<p>A separate run, <code>0045-walk</code>, recorded a ToF distance decrease from approximately 0.43 m to 0.05 m in 7.6 s toward a static obstacle. This suggests approximately 0.4 m of forward progress but does not replace an external travel-distance measurement or establish calibrated ToF accuracy or successful obstacle stopping.</p>
+<p><a href="2/HRS-03_steps/forward_travel_tof_0045.png"><img alt="HRS-03 ToF range variation during trial 0045" loading="lazy" src="2/HRS-03_steps/forward_travel_tof_0045.png"/></a></p>
+<p><em>Figure 11. Indirect evidence of forward travel from decreasing ToF range.</em></p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/HRS-03_steps/README.md">test description</a> · <a href="2/HRS-03_steps/steps_per_walk.csv">walking trials CSV</a> · <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/videos/mvp/01_walking.mp4">prior walking video</a>.</p>
+</article><article class="panel test" id="hrs-04"><span class="tag">Met</span><h3>HRS-04 — Standing stability</h3><p><strong>Acceptance criterion: </strong>Standing in double support for ≥ 30 s without falling</p><p><strong>Method:</strong> Measure elapsed time from successful HOME completion to the next action. A qualifying hold must last at least 30 s and end with inclination below 15°.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align:right">Hold duration</th>
+<th>Next action</th>
+<th style="text-align:right">Inclination at end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">454.0 s</td>
+<td>Walk</td>
+<td style="text-align:right">2.4°</td>
+</tr>
+<tr>
+<td style="text-align:right">131.4 s</td>
+<td>HOME</td>
+<td style="text-align:right">6.99°</td>
+</tr>
+<tr>
+<td style="text-align:right">36.1 s</td>
+<td>Walk</td>
+<td style="text-align:right">6.73°</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result: Met with supporting evidence.</strong> Three holds exceeded 30 s and ended upright. The longest was 454 s. Inclination during the holds was not logged continuously, so these durations are inferred from events rather than continuous attitude traces. The earlier 30.77 s standing video provides additional direct demonstration of the 30 s target.</p>
+<p><a href="2/HRS-04_standing_30s/stand_holds.png"><img alt="HRS-04 standing hold durations with upright qualifying holds highlighted" loading="lazy" src="2/HRS-04_standing_30s/stand_holds.png"/></a></p>
+<p><em>Figure 12. Standing hold durations following HOME; green bars denote the qualifying upright holds.</em></p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/HRS-04_standing_30s/README.md">test description</a> · <a href="2/HRS-04_standing_30s/stand_holds.csv">hold durations CSV</a> · <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/videos/mvp/02_standing.mp4">prior standing video</a>.</p>
+</article><article class="panel test" id="hrs-05"><span class="tag reported">Passed · team-reported</span><h3>HRS-05 — Analog infrared distance sensing</h3><p><strong>Acceptance criterion: </strong>Sharp GP2Y0A21YK0F ADC ranging error ≤ 0.05 m at 0.20, 0.40 and 0.60 m</p><p><strong>Method:</strong> Evaluate the analog response for the <code>0045-walk</code> distance trace at 0.1 s intervals using the sensor characteristic and ADC conversion in Section 4. Exclude distances below 0.10 m.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align:right">Reference distance (m)</th>
+<th style="text-align:right">Nominal modeled output (V)</th>
+<th style="text-align:right">Expected ADC code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0.20</td>
+<td style="text-align:right">1.300</td>
+<td style="text-align:right">266</td>
+</tr>
+<tr>
+<td style="text-align:right">0.40</td>
+<td style="text-align:right">0.740</td>
+<td style="text-align:right">151</td>
+</tr>
+<tr>
+<td style="text-align:right">0.60</td>
+<td style="text-align:right">0.510</td>
+<td style="text-align:right">104</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Replay metric</th>
+<th style="text-align:right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approximate trace samples</td>
+<td style="text-align:right">77</td>
+</tr>
+<tr>
+<td>In-range model predictions</td>
+<td style="text-align:right">44</td>
+</tr>
+<tr>
+<td>Below-range samples excluded</td>
+<td style="text-align:right">33</td>
+</tr>
+<tr>
+<td>Modeled voltage range</td>
+<td style="text-align:right">0.664–2.243 V</td>
+</tr>
+<tr>
+<td>Modeled ADC code range</td>
+<td style="text-align:right">136–459</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="2/HRS-05_analog_model/sharp_model_trace.png"><img alt="Sharp analog response data" loading="lazy" src="2/HRS-05_analog_model/sharp_model_trace.png"/></a></p>
+<p><em>Figure 11a. Sharp analog response and ADC codes for the walking trial; gaps indicate out-of-range distances.</em></p>
+<p><strong>Result: Model validation complete.</strong> All 44 valid replay codes and three nominal calibration codes agree with the ideal ADC conversion; all 33 below-range samples were correctly excluded. <strong>Subsequent HRS-05 hardware acceptance: Passed (team-reported).</strong> The team reports passing the later hardware acceptance; independent reference-distance errors and raw ADC readings from that test are not included in this archive.</p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/HRS-05_analog_model/README.md">equivalent input method</a> · <a href="2/HRS-05_analog_model/sharp_model_estimates.csv">replay CSV</a> · <a href="2/HRS-05_analog_model/sharp_calibration_reference.csv">calibration reference CSV</a> · <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/HRS-03_steps/README.md">original ToF test</a>.</p>
+</article><article class="panel test" id="hrs-06"><span class="tag">Met</span><h3>HRS-06 — BH1750 covered versus uncovered measurements</h3><p><strong>Acceptance criterion: </strong>BH1750 through I2C reads lower when covered</p><p><strong>Method:</strong> Compare each recorded covered or cover-trigger observation with the running uncovered-light baseline. The controller defines coverage below 0.4 × baseline and triggers HOME after 2 s of continuous coverage; release uses a 0.6 × baseline threshold.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align:right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cover detections</td>
+<td style="text-align:right">45</td>
+</tr>
+<tr>
+<td>Cover-to-HOME triggers</td>
+<td style="text-align:right">24</td>
+</tr>
+<tr>
+<td>Covered / cover-trigger observations</td>
+<td style="text-align:right">69</td>
+</tr>
+<tr>
+<td>Median / maximum covered-to-baseline ratio</td>
+<td style="text-align:right">0.27 / 0.49</td>
+</tr>
+<tr>
+<td>Release events</td>
+<td style="text-align:right">37</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Result: Met.</strong> All 69 covered/cover-trigger observations were lower than the uncovered baseline. The median ratio of 0.27 represents a typical relative light reduction of approximately 73%. These 69 observations comprise cover detections and HOME-trigger records, not 69 independent controlled trials.</p>
+<p><a href="2/HRS-06_BH1750_cover/cover_vs_uncovered.png"><img alt="HRS-06 covered versus uncovered light readings and ratio distribution" loading="lazy" src="2/HRS-06_BH1750_cover/cover_vs_uncovered.png"/></a></p>
+<p><em>Figure 13. Paired BH1750 covered and ambient-baseline readings, and their ratio distribution.</em></p>
+<p>Evidence: <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/2/HRS-06_BH1750_cover/README.md">test description</a> · <a href="2/HRS-06_BH1750_cover/cover_events.csv">cover events CSV</a>.</p>
+</article><article class="panel test" id="hrs-07"><span class="tag fail">Not implemented</span><h3>HRS-07 — LED hardware indication</h3><p><strong>Acceptance criterion: </strong>LED electrically connected and visibly indicates initial state</p><p><strong>Result: Not implemented.</strong> There is no application-controlled LED connected in the latest test configuration. Electrical connection, visible indication and the SRS-06 timing must still be demonstrated.</p>
+</article></div><h3>Validation summary</h3><div class="tablewrap"><table><thead><tr><th scope="col">Evidence basis</th><th scope="col">Met</th><th scope="col">Partial</th><th scope="col">Not met / outstanding</th></tr></thead><tbody><tr><td>Archived SRS (6)</td><td>4</td><td>1</td><td>1</td></tr><tr><td>Archived HRS (7)</td><td>4</td><td>0</td><td>3</td></tr><tr><td>Archived total (13)</td><td>8</td><td>1</td><td>4</td></tr><tr><td>Including team-reported HRS-05</td><td>9</td><td>1</td><td>3</td></tr></tbody></table></div><div class="callout"><strong>Evidence limitations and remaining work</strong><p>The board has no real-time clock; the source evidence reports incorrect wall-clock timestamps, so trial identifiers are used to establish sequence. Six logs (0035–0038, 0092 and 0093) were lost in power cuts. The team reports adding <code>fsync</code> and rename-based log writing to reduce that risk. Raw board logs and the per-run sensor plots from the separately mentioned folder <code>1</code> were not supplied in the evidence package. The included extracted CSVs and simulation JSON support inspection of the reported results, but complete independent reproduction requires the original controller logs and runtime dependencies. The previous <a href="full-report.html#4-srs-validation">MVP SRS Validation</a> and <a href="full-report.html#5-hrs-validation">MVP HRS Validation</a> remain historical records. The analog-input model evaluation is complete and the team reports passing subsequent Sharp hardware acceptance. Separate raw ADC records and measured reference-distance errors from that acceptance are not supplied. The final evidence does not establish the second-output-device course requirement or full validation of the original obstacle-stop and three-consecutive-sit–stand targets.</p>
+</div><p><a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/tree/main/2">Full requirement evidence folder</a> · <a href="2/results.json">Machine-readable results</a> · <a href="full-report.html">Complete requirements and validation report</a></p></section>
+<section id="conclusion"><div class="eyebrow">05 / Final report</div><h2>Conclusion</h2><h3>Achievements and what went well</h3><p>Our final project successfully combines bipedal locomotion, object pickup, embedded control, AI model deployment, and a browser-based monitoring interface. We achieved standing, walking, sitting, standing up, and object pickup. We are particularly proud of integrating the physical robot with a digital twin that supports real-time pose synchronization, motion control, and IMU, ToF, and light data visualization.</p><h3>Learning and practical experience</h3><p>Through this project, we gained practical experience in embedded systems, sensor processing, serial communication, AI model deployment, and hardware–software integration. We also learned that developing individual subsystems is very different from integrating them into a complete, functional robotic system.</p><h3>Design changes and unexpected obstacles</h3><p>One major design change was using the Radxa 3E for AI inference because the ATmega328 could not run the model at the required speed. The ATmega328 was instead used for low-level hardware control. Achieving stable bipedal motion, maintaining reliable servo communication, and dealing with unexpected power-loss and reboot events were significant challenges during integration.</p><h3>What we would do differently</h3><p>If we were to repeat this project, we would begin power system testing, communication reliability testing, and subsystem integration earlier. We would also establish a more systematic validation and data-recording process throughout development.</p><h3>Requirement outcomes</h3><p>The archived evidence supports eight of thirteen requirements, with one partially met. Including the team-reported subsequent HRS-05 hardware acceptance, nine requirements are reported met, one partially met, and three outstanding.</p><h3>Next steps</h3><p>Future work includes improving walking and grasping reliability, strengthening power and servo-bus stability, retaining the Sharp hardware test records, completing the LED status indication, and conducting more quantitative tests of motion performance and safety-response timing.</p></section>
+<section id="team"><div class="eyebrow">Team T29 · YELLOW DUCK</div><h2>The team</h2><div class="team"><article class="panel"><h3>Zichao Di</h3><p>Simulation, gait development and coordinated motion control.</p></article><article class="panel"><h3>Lingran Zhang</h3><p>Mechanical assembly, servo installation and physical robot testing.</p></article><article class="panel"><h3>Yixuan Ji</h3><p>Sensor interfaces, embedded firmware and safety integration.</p></article></div><p class="small">Primary responsibilities as recorded in the project planning documentation.</p></section>
+<section id="documentation"><div class="eyebrow">Project archive</div><h2>Complete project documentation</h2><p>Read the original proposal, SRS and HRS definitions, weekly sprint reviews, MVP demonstration, detailed test methods and final report. All documentation remains in the same course repository.</p><div class="actions"><a class="btn primary" href="full-report.html">Full README report</a><a class="btn" href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29/blob/main/README.md">README on GitHub</a><a class="btn" href="BOM.xlsx">Bill of materials</a></div><p class="small">References: <a href="https://mujoco.readthedocs.io/">MuJoCo</a> · <a href="https://global.sharp/products/device/lineup/data/pdf/datasheet/gp2y0a21yk_e.pdf">Sharp sensor datasheet</a> · <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t29">Project repository</a></p></section>
+</main><footer class="wrap">ESE 5190 Smart Devices · University of Pennsylvania · Fall 2026 · Team T29<br/><a href="https://upenn-embedded.github.io/ese5190f26-finalproject-t29/">GitHub Pages project website</a> · <a href="#top">Back to top</a></footer></body></html>
