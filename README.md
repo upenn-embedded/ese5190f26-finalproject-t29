@@ -12,7 +12,7 @@
 
 **GitHub Repository URL:** [Yellow Duck Robot Repository](https://github.com/upenn-embedded/ese5190f26-finalproject-t29)
 
-**GitHub Pages Website URL:** To be published for the final submission.
+**GitHub Pages Website URL:** [Yellow Duck Robot Final Project Website](https://upenn-embedded.github.io/ese5190f26-finalproject-t29/)
 
 > **Final design update (December 5, 2026):** The final prototype uses a Radxa 3E for AI model inference and an ATmega328-series AVR for low-level control. The latest team evidence identifies the LSM6DSV IMU, BH1750 digital light sensor, VL53L5CX ToF sensor, and serial bus servos in the robot. The Sharp GP2Y0A21YK0F analog-input model evaluation is complete, using the recorded ToF trace and nominal ADC conversion. The team reports that subsequent Sharp hardware acceptance and the analog-input requirement passed. The application-controlled LED remains pending hardware validation. The robot supports standing, walking, sitting, standing up, and object pickup, with a browser-based control and monitoring dashboard. See the Final Report for the quantitative results and remaining limitations. Earlier proposal, sprint and MVP records retain their historical scope.
 
@@ -967,6 +967,18 @@ The highest remaining integration risk is achieving repeatable, stable physical 
 ## Final Report
 
 The final Yellow Duck Robot can stand, walk, sit down, stand up again, and pick up objects. We also developed MicroDuck Control, a browser-based interface for motion control, real-time 3D pose synchronization, and sensor data visualization. The following sections follow the final project grading rubric.
+
+### Final Product Demonstration
+
+The following video demonstrates the robot's standing,
+walking, sitting, standing-up, and object pickup motions.
+
+<video width="420" controls playsinline preload="metadata">
+  <source src="videos/final_demo.mp4" type="video/mp4">
+</video>
+
+[Watch the Final Demonstration Video](https://upenn-embedded.github.io/ese5190f26-finalproject-t29/videos/final_demo.mp4)
+
 
 ### 1. Topics 
 
